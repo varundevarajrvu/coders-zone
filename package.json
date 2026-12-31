@@ -7,7 +7,10 @@
     "build": "next build",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "predev": "node scripts/copy-python.mjs",
+    "prebuild": "node scripts/copy-python.mjs",
+    "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
