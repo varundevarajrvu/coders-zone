@@ -4,6 +4,8 @@ Practice problems that replay your own Python code line by line, right in the br
 
 ![A wrong attempt at Quiet hours is submitted. Three of six tests pass, then a yellow light walks down the code while the values change below it.](docs/replay.gif)
 
+**Try it:** https://coders-zone.vercel.app
+
 ## How it works
 
 - **Python runs in your browser.** [`public/run.worker.js`](public/run.worker.js) loads Pyodide in a web worker. There is no server code.
