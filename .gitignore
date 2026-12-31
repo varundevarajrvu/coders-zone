@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# Python for the browser, copied from node_modules/pyodide
+/public/py/
+
 # production
 /build
 
