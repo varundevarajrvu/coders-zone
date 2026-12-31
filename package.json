@@ -9,7 +9,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "check": "node scripts/check.mjs",
     "predev": "node scripts/copy-python.mjs",
-    "prebuild": "node scripts/copy-python.mjs",
+    "prebuild": "node scripts/copy-python.mjs && node scripts/record-hero.mjs",
     "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
