@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "node scripts/check.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -29,5 +30,9 @@
     "eslint-config-next": "16.5.3",
     "typescript": "^5"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module"
 }

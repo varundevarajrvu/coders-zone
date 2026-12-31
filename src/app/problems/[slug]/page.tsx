@@ -21,7 +21,7 @@ export default async function ProblemPage({ params }: Props) {
   return (
     <main>
       <h1>{problem.title}</h1>
-      <p>{problem.statement}</p>
+      <p>{problem.blurb}</p>
     </main>
   );
 }
