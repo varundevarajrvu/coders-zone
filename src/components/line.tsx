@@ -18,6 +18,7 @@ export function Line() {
       move();
     };
     const move = () => {
+      if (!done.getAttribute("d")) return; // a scroll can come before the first draw
       const { top, height } = net.getBoundingClientRect();
       const at = still() ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.72 - top) / height));
       const far = at * done.getTotalLength();

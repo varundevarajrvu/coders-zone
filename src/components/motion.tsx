@@ -49,6 +49,17 @@ export function Motion() {
       card.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 14}deg`);
     };
 
+    // Tabbing to a carriage brings it to the front of the train. The CSS holds the train while it has focus.
+    const board = (e: FocusEvent) => {
+      const car = e.target as HTMLElement;
+      const train = car.closest<HTMLElement>("nav.train");
+      const ride = train?.getAnimations()[0];
+      if (!train || !ride || !car.matches(".car:focus-visible")) return;
+      const { duration } = ride.effect!.getComputedTiming();
+      ride.currentTime = (Math.max(0, car.offsetLeft - 24) / (train.offsetWidth / 2)) * Number(duration);
+    };
+
+    addEventListener("focusin", board);
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
     addEventListener("pointermove", lean, { passive: true });
@@ -57,6 +68,7 @@ export function Motion() {
       cancelAnimationFrame(frame);
       scenes.disconnect();
       doors.disconnect();
+      removeEventListener("focusin", board);
       removeEventListener("scroll", queue);
       removeEventListener("resize", queue);
       removeEventListener("pointermove", lean);

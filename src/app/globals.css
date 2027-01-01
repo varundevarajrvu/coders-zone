@@ -35,11 +35,13 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
 @keyframes ride{to{transform:translateX(-50%)}}
 .car{position:relative;display:block;width:282px;margin-right:12px;padding:10px 10px 0;border-radius:20px 20px 8px 8px;background:var(--c);color:var(--on);box-shadow:0 0 0 4px var(--ink);text-decoration:none;transition:transform .35s var(--spring)}
 .car .scene{--shape:var(--c);height:132px;border-radius:12px;background:var(--ink)}
+/* The ground is the carriage's own colour, so no ink may show at its corners. */
+.car .scene:has([x="-200"]){background:linear-gradient(var(--ink) 90%,transparent 0)}
 .car strong{display:block;padding:8px 6px 20px;font:800 21px/1 var(--big);font-stretch:82%;letter-spacing:-.01em;white-space:nowrap}
 .car::after{content:"";position:absolute;left:100%;bottom:16px;width:12px;height:6px;background:var(--ink)}
 .car i{position:absolute;bottom:-9px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 24%,#fff 3px,transparent 3.6px),var(--ink);animation:spin 1.1s linear infinite}.car i:nth-of-type(1){left:30px}.car i:nth-of-type(2){right:30px}
 @keyframes spin{to{transform:rotate(-1turn)}}
-.car:hover,.car:focus-visible{transform:translateY(-14px)}
+.car:hover,.car:focus-visible{transform:translateY(-14px)}.train:has(:focus-visible){animation-play-state:paused}
 
 /* drive it yourself */
 .drive{background:var(--night);color:#fff;height:560svh}
@@ -48,7 +50,7 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
 .tell{align-self:center;font-size:clamp(18px,1.75vw,25px);line-height:1.34;font-weight:500;max-width:27ch;min-height:4.1em}
 .noise{grid-column:1;grid-row:3;position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:clamp(110px,24vh,210px)}
 .noise b{height:calc(var(--v)*1.5%);border-radius:8px 8px 0 0;background:var(--night-2);display:grid;align-content:start;justify-content:center;padding-top:5px;font:500 14px/1 var(--mono);transition:background .2s,transform .3s var(--spring)}
-.noise b.calm{background:var(--green);color:var(--ink)}.noise b.loud{background:var(--tomato);color:var(--ink)}.noise b.now{transform:scaleY(1.07);transform-origin:50% 100%;background:var(--sun);color:var(--ink)}
+.noise b.calm{background:var(--green);color:var(--ink)}.noise b.loud{background:var(--tomato);color:var(--ink)}.noise b.now{transform:scaleX(1.1);background:var(--sun);color:var(--ink)}
 .noise::after{content:attr(data-limit);position:absolute;left:0;right:0;bottom:60%;border-bottom:2px dashed #fff;font:500 13px/1.7 var(--mono);text-align:right;pointer-events:none}
 .ride{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;justify-content:center;gap:18px}
 
@@ -69,7 +71,7 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
 .val::after{content:"";position:absolute;left:10px;right:10px;bottom:-6px;height:9px;background:radial-gradient(circle at 5px 4.5px,#fff 4px,transparent 4.6px),radial-gradient(circle at calc(100% - 5px) 4.5px,#fff 4px,transparent 4.6px)}
 .val b{display:inline-block;max-width:100%;padding:2px 3px;margin:-2px -3px;border-radius:5px;font-weight:500;overflow-wrap:anywhere}.val b.new{animation:flip .3s var(--out),lit .6s var(--out)}
 @keyframes flip{from{transform:translateY(-70%) rotateX(80deg)}}
-@keyframes lit{0%,18%{background:var(--sun);color:var(--ink)}}
+@keyframes lit{0%,45%{background:var(--sun);color:var(--ink)}46%{background:#FFC21A55;color:#fff}}
 .cells{display:flex;flex-wrap:wrap;gap:4px}.cells b{min-width:26px;margin:0;text-align:center}.cells b.here{background:var(--sun);color:var(--ink)}
 .scrub{display:flex;align-items:center;gap:14px}.scrub output{font-size:14px;color:#C6BBE8;white-space:nowrap;font-variant-numeric:tabular-nums}
 .scrub button{width:46px;height:46px;border:0;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center}.scrub svg{width:16px;fill:currentColor}
@@ -89,7 +91,7 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
 .net .cab rect{fill:var(--sun);stroke:var(--ink);stroke-width:5}.net .cab rect+rect{fill:var(--ink);stroke:none}
 .stop{position:relative;display:block;text-decoration:none;border-radius:24px;background:var(--c);color:var(--on);transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--out)}
 .stop .scene{aspect-ratio:16/10;border-radius:24px 24px 0 0}
-.stop>div:last-child{position:relative;padding:18px 20px}
+.stop>div:last-child{position:relative;padding:18px 20px 30px}
 .stop strong{display:block;font:900 clamp(25px,2.5vw,38px)/.95 var(--big);font-stretch:80%;letter-spacing:-.015em;margin-bottom:8px}.stop span{font-size:15px;font-weight:600}
 .stop em{position:absolute;right:16px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .35s var(--spring)}.stop em svg{width:18px;fill:none;stroke:currentColor;stroke-width:3}
 .stop:hover em,.stop:focus-visible em{transform:scale(1.18) rotate(-45deg)}
@@ -146,7 +148,7 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
 .room{position:relative}.sizer{position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none}.sizer *{animation:none}
 /* The editor and the read-only view share one box, so a replay lights the right line. */
 .prob .code,.editor .cm-scroller{overflow:auto}.prob .code{min-height:calc(9*var(--lh) + 20px);max-height:max(calc(9*var(--lh) + 20px),min(calc(17*var(--lh) + 20px),calc(100svh - 470px)))}
-.editor{border-block:2px solid var(--night-2)}
+.editor{border-block:2px solid var(--night-2)}.editor:focus-within{border-color:var(--sun)}
 .prob .editor .cm-scroller{min-height:calc(9*var(--lh) + 16px);max-height:max(calc(9*var(--lh) + 16px),min(calc(17*var(--lh) + 16px),calc(100svh - 474px)));font:400 15px/var(--lh) var(--mono);scrollbar-width:thin;scrollbar-color:#54448A transparent}
 .editor .cm-editor.cm-focused{outline:none}.editor .cm-editor .cm-content{padding:8px 0;caret-color:var(--sun)}.editor .cm-editor .cm-line{padding:0 20px}
 .editor .cm-editor .cm-gutters{background:var(--night);border:0;color:#A79BD0}.editor .cm-editor .cm-lineNumbers .cm-gutterElement{min-width:54px;padding:0 26px 0 0;text-align:right}
@@ -165,9 +167,9 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
 .why .doors>div{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;text-align:center;color:var(--on);transition:opacity .15s}.why.in .doors>div{opacity:0}
 .why .doors strong{max-width:16ch;padding:18px 24px 20px;border-radius:18px;background:var(--ink);color:#fff;font:900 clamp(26px,3.4vw,50px)/.95 var(--big);font-stretch:90%}.why .doors .quiet{padding:12px 18px;border-radius:99px;background:#fff;color:var(--ink)}
 .next{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;background:var(--c);color:var(--on);text-decoration:none}
-.next>div:first-child{padding:34px var(--pad)}.next strong{display:block;font:900 clamp(44px,8vw,130px)/.86 var(--big);font-stretch:70%;letter-spacing:-.03em;margin-top:10px;transition:font-stretch .5s var(--out)}.next:hover strong,.next:focus-visible strong{font-stretch:112%}
+.next>div:first-child{padding:34px var(--pad)}.next strong{display:block;font:900 clamp(44px,8vw,130px)/.86 var(--big);font-stretch:70%;letter-spacing:-.03em;margin-top:10px;transform-origin:0 50%;transition:transform .5s var(--out)}.next:hover strong,.next:focus-visible strong{transform:scaleX(1.1)}
 .next .pic{border-radius:0;height:clamp(200px,24vw,360px)}.next .scene{height:100%}
-.lost{min-height:100svh;display:flex;flex-direction:column;background:var(--tomato)}.lost h1{padding:4vh var(--pad) 22px;font-size:clamp(56px,13vw,220px)}.lost p{padding:0 var(--pad) 24px;font-size:19px;font-weight:500}.lost .pill{margin:0 var(--pad);align-self:flex-start}
+.lost{min-height:100svh;overflow:clip;display:flex;flex-direction:column;background:var(--tomato)}.lost h1{padding:4vh var(--pad) 22px;font-size:clamp(56px,13vw,220px)}.lost p{padding:0 var(--pad) 24px;font-size:19px;font-weight:500}.lost .pill{margin:0 var(--pad);align-self:flex-start}
 
 /* page change: the doors shut on the old page and open on the new one */
 @view-transition{navigation:auto}
@@ -181,9 +183,9 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:12px}.noise,.ride{grid-column:1;grid-row:auto}.noise{height:clamp(70px,13vh,120px)}.tell{align-self:start;max-width:none;min-height:2.8em}.ride{justify-content:flex-start;gap:12px}}
 @media(max-width:600px){:root{--lh:24px}.net{grid-template-columns:minmax(0,1fr);gap:44px}.net a.stop{grid-column:1!important;grid-row:auto!important}
  .top{gap:12px}.top>b{font-size:18px}.top .opt{display:none}.car{width:226px}.car .scene{height:104px}.hero .lead p{font-size:18px}.val{font-size:14px;padding:6px 9px 8px}
- .code,.prob .editor .cm-scroller{font-size:12px}.code p{padding:0 0 0 50px}.code p::before{width:18px}.code p::after{left:23px;top:calc(var(--lh)/2 - 8px);width:16px;height:16px}.code>div::before{left:29px}.light{left:18px}
+ .code,.prob .editor .cm-scroller{font-size:12px}.code p{padding:0 0 0 50px}.code p::before{width:18px}.code p::after{left:23px;top:calc(var(--lh)/2 - 8px);width:16px;height:16px}.code>div::before{left:29px}.light{left:21px;background-position:5px 7px,15px 7px,0 0}
  .editor .cm-editor .cm-line{padding:0 0 0 10px}.editor .cm-editor .cm-lineNumbers .cm-gutterElement{min-width:40px;padding-right:22px}
- .stage{--lh:21px;padding-top:18px;gap:8px}.stage h2{font-size:clamp(26px,8.6vw,48px);font-stretch:100%;white-space:nowrap}.stage .noise{height:74px}.stage .noise b{font-size:12px}.stage .tell{font-size:16px;min-height:2.7em}
+ .stage{--lh:21px;padding-top:18px;gap:8px}.stage h2{font-size:clamp(26px,8.6vw,48px);font-stretch:100%;white-space:nowrap}.stage .noise{height:82px}.stage .noise b{font-size:12px;padding-top:3px}.stage .tell{font-size:16px;min-height:2.7em}
  .stage .code{font-size:11.5px}.stage .ride{gap:12px}.stage .val:nth-child(-n+3){display:none}.stage .values{min-height:52px}.stage .scrub{display:none}
  .board{justify-content:space-between;font-size:14px}.board .flap b{min-width:22px;padding:5px 3px;font-size:16px}.board .pill{width:100%;margin:0;text-align:center}
  .bench header .scene{width:92px;height:56px}.next,.io{grid-template-columns:minmax(0,1fr)}.tests p{flex-basis:100%;margin:4px 0 0}}
@@ -191,6 +193,8 @@ h1,h2{font-family:var(--big);font-weight:900;font-stretch:118%;line-height:.86;l
 :root[data-still] :is(*,*::before,*::after){animation:none!important;transition:none!important}
 :root[data-still]::view-transition-group(*),:root[data-still]::view-transition-old(*),:root[data-still]::view-transition-new(*){animation:none!important}
 :root[data-still] .drive{height:auto}:root[data-still] .stage{position:static;height:auto;min-height:100svh}:root[data-still] :is(.hero,.lost) .city{overflow:auto clip}:root[data-still] nav.train [aria-hidden=true][tabindex]{display:none}:root[data-still] .express{display:none}:root[data-still] .stage .scrub{display:flex}
-:root[data-still] .stop{transform:none}
+:root[data-still] .stop{transform:none}:root[data-still] .pic>.doors{display:none}
+/* no JavaScript: nothing to drive, and no doors that can't be opened */
+:root:not([data-js]) .drive{height:auto}:root:not([data-js]) .stage{position:static}:root:not([data-js]) :is(.cab,.why>.doors){display:none}:root:not([data-js]) .why>div:first-child{visibility:visible}
 @media(max-height:620px){.drive{height:auto}.stage{position:static;height:auto}.stage .scrub{display:flex}}
 @media(forced-colors:active){.car,.stop,.pill,.bench,.why,.val,.tests b{border:2px solid CanvasText}.light{background:Highlight;forced-color-adjust:none}.code p.on,.code p.on *{color:HighlightText;forced-color-adjust:none}.doors{display:none}.tabs [aria-selected=true]{outline:2px solid Highlight}}
