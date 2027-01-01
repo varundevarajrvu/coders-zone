@@ -23,6 +23,10 @@ type Props = {
   /** The statement, and the explanation behind the shutter. Both are rendered at build time. */
   children: ReactNode;
   why: ReactNode;
+  scene: ReactNode;
+  colour: string;
+  /** Rushes past when every test passes. */
+  express: ReactNode;
 };
 
 const draftKey = (slug: string) => `coders-zone:draft:${slug}`;
@@ -41,7 +45,7 @@ function saveDraft(slug: string, source: string) {
   } catch {}
 }
 
-export function Workspace({ problem, starterLines, children, why }: Props) {
+export function Workspace({ problem, starterLines, children, why, scene, colour, express }: Props) {
   const { slug, starter, tests } = problem;
   const replay = useReplay();
   const [tools, setTools] = useState<Tools | null>(null);
@@ -55,6 +59,7 @@ export function Workspace({ problem, starterLines, children, why }: Props) {
   const [said, setSaid] = useState<ReactNode>(null);
   const [busy, setBusy] = useState<"loading" | "running" | null>(null);
   const [open, setOpen] = useState(false);
+  const [solved, setSolved] = useState(0);
   const running = useRef(false);
   const code = useRef<HTMLDivElement>(null);
   const scroll = useRef(0);
@@ -170,6 +175,7 @@ export function Workspace({ problem, starterLines, children, why }: Props) {
     else setStatus(passed === tests.length ? `All ${passed} tests pass.` : `${passed} of ${tests.length} tests pass.`);
     setShown((s) => ({ ...s, out: record?.out ?? "", more: record?.more ?? false, errorLine: result?.error?.line ?? null }));
     replay.start(steps);
+    if (passed === tests.length) setSolved((n) => n + 1);
 
     if (!result) {
       setSaid(
@@ -228,7 +234,8 @@ export function Workspace({ problem, starterLines, children, why }: Props) {
       >
         <div className="ask">{children}</div>
         <Bench
-          title={problem.title}
+          title="Your code"
+          scene={scene}
           lines={shown.lines}
           out={shown.out}
           more={shown.more}
@@ -262,9 +269,14 @@ export function Workspace({ problem, starterLines, children, why }: Props) {
           </button>
         </div>
       </div>
-      <Shutter open={open} onSkip={() => setOpen(true)}>
+      <Shutter open={open} colour={colour} onSkip={() => setOpen(true)}>
         {why}
       </Shutter>
+      {solved > 0 && (
+        <div className="express" key={solved} aria-hidden="true">
+          {express}
+        </div>
+      )}
     </>
   );
 }

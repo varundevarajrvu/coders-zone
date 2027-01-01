@@ -1,15 +1,16 @@
 import { Top } from "@/components/top";
+import { City } from "@/components/train";
 
 export default function NotFound() {
   return (
-    <>
+    <main className="lost">
       <Top />
-      <main className="list">
-        <h1>There is no page here.</h1>
-        <p>
-          <a href="/#problems">See the twelve problems</a>
-        </p>
-      </main>
-    </>
+      <h1>No such stop.</h1>
+      <p>The line doesn&apos;t go to this address.</p>
+      <a className="pill" href="/">
+        Back to the first stop
+      </a>
+      <City />
+    </main>
   );
 }

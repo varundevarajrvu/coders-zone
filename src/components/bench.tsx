@@ -8,6 +8,8 @@ import type { Replay } from "./use-replay";
 export type Mark = "idle" | "run" | "yes" | "no";
 
 type Props = {
+  /** Sits beside the title in the header. */
+  scene?: ReactNode;
   title: string;
   lines: Line[];
   replay: Replay;
@@ -36,10 +38,10 @@ export function Bench(p: Props) {
   const total = replay.steps.length;
 
   return (
-    <section className="bench" data-vt="bench" data-lit={lit === null ? undefined : ""} aria-label="Code bench" suppressHydrationWarning>
+    <section className="bench" data-lit={lit === null ? undefined : ""} aria-label="Code bench">
       <header>
+        {p.scene}
         <strong>{p.title}</strong>
-        <span>Python</span>
         {p.onEdit && (
           <button type="button" className="quiet" onClick={p.onEdit} style={p.editing ? { visibility: "hidden" } : undefined}>
             Edit
@@ -47,7 +49,7 @@ export function Bench(p: Props) {
         )}
       </header>
       {p.editor}
-      {!p.editing && <Code lines={p.lines} lit={lit} onEdit={p.onEdit} codeRef={p.codeRef} />}
+      {!p.editing && <Code lines={p.lines} lit={lit} seen={step && visited(replay.steps, replay.at)} onEdit={p.onEdit} codeRef={p.codeRef} />}
       <Values steps={replay.steps} at={step ? replay.at : -1} room={p.room ?? replay.steps} out={p.out} />
       <div className="scrub" style={step ? undefined : { visibility: "hidden" }}>
         <button type="button" onClick={replay.toggle} aria-label={replay.playing ? "Pause the replay" : "Play the replay"}>
@@ -81,7 +83,10 @@ export function Bench(p: Props) {
 
 const SPOKEN = { idle: "", run: ", running", yes: ", passed", no: ", failed" };
 
-function Code({ lines, lit, onEdit, codeRef }: { lines: Line[]; lit: number | null; onEdit?: () => void; codeRef?: Ref<HTMLDivElement> }) {
+/** The lines a run has stopped at by step `at`. */
+export const visited = (steps: Step[], at: number) => new Set(steps.slice(0, at + 1).map(([line]) => line));
+
+export function Code({ lines, lit, seen, onEdit, codeRef }: { lines: Line[]; lit: number | null; seen?: Set<number>; onEdit?: () => void; codeRef?: Ref<HTMLDivElement> }) {
   const box = useRef<HTMLDivElement>(null);
 
   // Keep the lit line in view when the program is taller than the panel.
@@ -115,7 +120,7 @@ function Code({ lines, lit, onEdit, codeRef }: { lines: Line[]; lit: number | nu
       <div ref={box}>
         <div className="light" style={{ "--at": (lit ?? 1) - 1 } as CSSProperties} />
         {lines.map((line, i) => (
-          <p key={i} data-n={i + 1} className={lit === i + 1 ? "on" : undefined}>
+          <p key={i} data-n={i + 1} className={lit === i + 1 ? "on seen" : seen?.has(i + 1) ? "seen" : undefined}>
             {line.map((token, k) => {
               if (typeof token === "string") return token;
               const [kind, text] = token;
@@ -137,7 +142,7 @@ function Code({ lines, lit, onEdit, codeRef }: { lines: Line[]; lit: number | nu
 type Changes = Record<string, number>;
 
 /** For each step, the step at which every value (and every cell of a list) last changed. */
-function lastChanges(steps: Step[]): Changes[] {
+export function lastChanges(steps: Step[]): Changes[] {
   let before: Record<string, Value> = {};
   let changed: Changes = {};
   return steps.map(([, values], k) => {
@@ -173,7 +178,7 @@ function Values({ steps, at, room, out }: { steps: Step[]; at: number; room: Ste
   const printed = room.at(-1)?.[2] ? out : "";
   return (
     <div className="room">
-      <div className="values" data-idle="Values show up here while the code runs." style={height ? { minHeight: height } : undefined}>
+      <div className="values" data-idle="The values ride along here once your code runs." style={height ? { minHeight: height } : undefined}>
         {at >= 0 && <Row step={steps[at]} changes={changes[at]} out={out} />}
       </div>
       {fullest && (
@@ -185,7 +190,7 @@ function Values({ steps, at, room, out }: { steps: Step[]; at: number; room: Ste
   );
 }
 
-function Row({ step: [, values, printed], changes, out }: { step: Step; changes?: Changes; out: string }) {
+export function Row({ step: [, values, printed], changes, out }: { step: Step; changes?: Changes; out: string }) {
   const all = Object.entries(values);
   const lists = all.filter((v): v is [string, string[]] => Array.isArray(v[1]));
   const rest = all.filter((v): v is [string, string] => typeof v[1] === "string");

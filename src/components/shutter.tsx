@@ -1,9 +1,9 @@
 "use client";
 
-import { type CSSProperties, type ReactNode, useRef } from "react";
+import { type ReactNode, useRef } from "react";
 
 /** While it is shut, the CSS hides what is behind it from the keyboard and screen readers too. */
-export function Shutter({ open, onSkip, children }: { open: boolean; onSkip: () => void; children: ReactNode }) {
+export function Shutter({ open, onSkip, colour, children }: { open: boolean; onSkip: () => void; colour: string; children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
 
   function skip() {
@@ -13,17 +13,13 @@ export function Shutter({ open, onSkip, children }: { open: boolean; onSkip: () 
   }
 
   return (
-    <section className="why" ref={section} data-open={open ? "" : undefined} aria-label="Why it works">
+    <section className={open ? "why in" : "why"} data-c={colour} ref={section} aria-label="Why it works">
       <div>{children}</div>
-      <div className="shut">
-        {Array.from({ length: 10 }, (_, n) => (
-          <i key={n} style={{ "--n": n } as CSSProperties} />
-        ))}
+      <div className="doors">
         <div>
           <strong>The why opens after your first attempt.</strong>
-          <p>Right or wrong, it counts.</p>
           <button type="button" className="quiet" onClick={skip}>
-            Skip the attempt
+            Open it now
           </button>
         </div>
       </div>
