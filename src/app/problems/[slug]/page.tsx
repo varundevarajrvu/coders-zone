@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Prose } from "@/components/prose";
+import { Scene } from "@/components/scene";
 import { Solutions } from "@/components/solutions";
 import { Top } from "@/components/top";
+import { Train } from "@/components/train";
 import { Workspace } from "@/components/workspace";
+import { colour } from "@/lib/colours";
 import { highlight } from "@/lib/highlight";
 import { getProblem, LANGUAGES, problems } from "@/lib/problems";
 
@@ -24,12 +27,20 @@ export default async function ProblemPage({ params }: Props) {
   const problem = getProblem((await params).slug);
   if (!problem) notFound();
   const { slug, title, starter, tests, solution, idea, trap, cost } = problem;
+  const at = problems.indexOf(problem);
+  const next = problems[(at + 1) % problems.length];
 
   return (
     <>
-      <Top />
-      <main>
+      <style>{`:root{--door:var(--${colour(slug)})}`}</style>
+      <main data-c={colour(slug)}>
+        <div className="skin">
+          <Top />
+        </div>
         <Workspace
+          colour={colour(slug)}
+          scene={<Scene slug={slug} />}
+          express={<Train dressing />}
           problem={{ slug, title, starter, tests }}
           starterLines={highlight(starter)}
           why={
@@ -54,11 +65,9 @@ export default async function ProblemPage({ params }: Props) {
           }
         >
           <span className="kind">
-            {problem.difficulty}, {problem.topic}
+            Stop {at + 1} of {problems.length}. {problem.difficulty}, {problem.topic}
           </span>
-          <h1 data-vt={`title-${slug}`} suppressHydrationWarning>
-            {title}
-          </h1>
+          <h1>{title}</h1>
           {problem.statement.split("\n\n").map((text, i) => (
             <p key={i}>
               <Prose text={text} />
@@ -75,6 +84,16 @@ export default async function ProblemPage({ params }: Props) {
             </div>
           </div>
         </Workspace>
+        <a className="next" data-c={colour(next.slug)} href={`/problems/${next.slug}/`}>
+          <div>
+            <span className="kind">Next stop</span>
+            <strong>{next.title}</strong>
+          </div>
+          <div className="pic">
+            <Scene slug={next.slug} />
+            <div className="doors" />
+          </div>
+        </a>
       </main>
     </>
   );

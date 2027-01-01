@@ -1,8 +1,8 @@
 # Coder's Zone
 
-Practice problems that replay your own Python code line by line, right in the browser, and show the solution only after you've tried.
+Practice problems where you ride along while your own Python runs, line by line, right in the browser. The solution stays behind train doors until you've tried.
 
-![A wrong attempt at Quiet hours is submitted. Three of six tests pass, then a yellow light walks down the code while the values change below it.](docs/replay.gif)
+![A wrong attempt at Quiet hours is submitted. Three of six tests pass, then a yellow train runs down the code, one line at a time, while the values change below it.](docs/replay.gif)
 
 **Try it:** https://coders-zone.vercel.app
 
@@ -47,6 +47,8 @@ Add an object to [`src/lib/original.ts`](src/lib/original.ts):
 | `tests` | At least five. The first is shown as the sample |
 | `idea`, `trap`, `cost` | One or two sentences each |
 
+Then draw it a small moving picture in [`src/lib/scenes.ts`](src/lib/scenes.ts), under the same slug. Its colour comes by itself.
+
 `npm run check` must pass. Write your own problems, and don't copy them from other sites.
 
 ## Known limits
@@ -57,4 +59,4 @@ Add an object to [`src/lib/original.ts`](src/lib/original.ts):
 
 ## Licence
 
-[MIT](LICENSE). Built with [Pyodide](https://pyodide.org) (MPL-2.0), [CodeMirror](https://codemirror.net) (MIT), and the fonts Newsreader, Hanken Grotesk and IBM Plex Mono (all SIL Open Font License 1.1).
+[MIT](LICENSE). Built with [Pyodide](https://pyodide.org) (MPL-2.0), [CodeMirror](https://codemirror.net) (MIT), and the fonts Anybody, Hanken Grotesk and IBM Plex Mono (all SIL Open Font License 1.1).

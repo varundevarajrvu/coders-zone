@@ -1,3 +1,5 @@
+import { MotionButton } from "./motion";
+
 export function Top() {
   return (
     <header className="top">
@@ -8,7 +10,10 @@ export function Top() {
       <a className="opt" href="/#how">
         How it works
       </a>
-      <a href="https://github.com/varundevarajrvu/coders-zone">GitHub</a>
+      <a className="opt" href="https://github.com/varundevarajrvu/coders-zone">
+        GitHub
+      </a>
+      <MotionButton />
     </header>
   );
 }

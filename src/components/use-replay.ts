@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Step } from "@/lib/python";
+import { still } from "@/lib/still";
 
 const CAP = 12_000;
 const EDGE = 4;
@@ -10,8 +11,6 @@ export function hold(k: number, n: number) {
   if (k < EDGE) return 260;
   return Math.min(125, (CAP - EDGE * (260 + 300)) / (n - 2 * EDGE));
 }
-
-const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** On a phone the bench can be off screen when Submit is pressed. Does nothing if it is all in view. */
 export function showBench() {
